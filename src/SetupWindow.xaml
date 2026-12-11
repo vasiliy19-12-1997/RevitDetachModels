@@ -1,0 +1,58 @@
+<Window x:Class="RevitDetachModels.SetupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Отсоединить модели RVT" Width="980" Height="625"
+        MinWidth="735" MinHeight="480" WindowStartupLocation="CenterOwner"
+        UseLayoutRounding="True" FontSize="13">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Padding" Value="11,4" />
+      <Setter Property="Margin" Value="0,0,8,0" />
+    </Style>
+  </Window.Resources>
+  <DockPanel Margin="16" LastChildFill="True">
+    <StackPanel DockPanel.Dock="Top">
+      <TextBlock Text="Исходные модели" FontWeight="SemiBold" />
+      <StackPanel Orientation="Horizontal" Margin="0,6,0,8">
+        <Button Content="Добавить файлы…" Click="AddFiles_Click" />
+        <Button Content="Добавить папку…" Click="AddFolder_Click" />
+        <Button Content="Отметить все" Click="SelectAll_Click" />
+        <Button Content="Снять отметки" Click="SelectNone_Click" />
+      </StackPanel>
+      <TextBlock Text="Пути к файлам или папкам, по одному на строку. Например, RSN://сервер/проект." />
+      <DockPanel Margin="0,5,0,10">
+        <Button DockPanel.Dock="Right" Content="Добавить по пути" Margin="8,0,0,0"
+                VerticalAlignment="Top" Click="AddPaths_Click" />
+        <TextBox x:Name="SourcePaths" MinHeight="48" MaxHeight="90" AcceptsReturn="True"
+                 VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Пути источников" />
+      </DockPanel>
+    </StackPanel>
+    <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+      <TextBlock Text="Папка назначения" FontWeight="SemiBold" />
+      <DockPanel Margin="0,5,0,9">
+        <Button DockPanel.Dock="Right" Content="Выбрать…" Margin="8,0,0,0" Click="ChooseOutput_Click" />
+        <TextBox x:Name="OutputFolder" VerticalContentAlignment="Center"
+                 AutomationProperties.Name="Папка назначения" />
+      </DockPanel>
+      <CheckBox x:Name="PreserveWorksets" IsChecked="True"
+                Content="Сохранить рабочие наборы и создать новый центральный RVT" />
+      <TextBlock TextWrapping="Wrap" Foreground="#555555" Margin="0,5,0,10"
+                 Text="После сохранения нового центрального RVT плагин синхронизирует копию и освобождает рабочие наборы. Если снять флажок, копия будет обычным RVT без рабочих наборов. Связанные файлы могут по-прежнему требовать доступа к серверу." />
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button x:Name="StartButton" Content="Отсоединить и сохранить" Click="Start_Click" />
+          <Button Content="Отмена" IsCancel="True" Margin="0" />
+        </StackPanel>
+        <TextBlock x:Name="StatusText" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,10,0" />
+      </DockPanel>
+    </StackPanel>
+    <DataGrid x:Name="ModelsGrid" AutoGenerateColumns="False" CanUserAddRows="False"
+              CanUserDeleteRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal">
+      <DataGrid.Columns>
+        <DataGridCheckBoxColumn Header="В пакет" Binding="{Binding Included, UpdateSourceTrigger=PropertyChanged}" />
+        <DataGridTextColumn Header="Источник" Binding="{Binding Source, Mode=OneWay}" IsReadOnly="True" Width="3*" />
+        <DataGridTextColumn Header="Имя копии" Binding="{Binding OutputName}" Width="2*" />
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</Window>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Command">
+    <Assembly>RevitDetachModels.dll</Assembly>
+    <AddInId>5EDD48E0-392E-4DB5-91B0-AB0700AC46B8</AddInId>
+    <FullClassName>RevitDetachModels.DetachCommand</FullClassName>
+    <AvailabilityClassName>RevitDetachModels.DetachAvailability</AvailabilityClassName>
+    <VisibilityMode>AlwaysVisible</VisibilityMode>
+    <Text>Отсоединить модели RVT</Text>
+    <Description>Пакетное отсоединение и сохранение копий моделей RVT.</Description>
+    <VendorId>BIMT</VendorId>
+  </AddIn>
+</RevitAddIns>

@@ -1,0 +1,38 @@
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+    <Platform Condition="'$(Platform)' == ''">x64</Platform>
+    <ProjectGuid>{2382D154-43DF-4749-9621-3B39735D9077}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AssemblyName>RevitDetachModels</AssemblyName>
+    <RootNamespace>RevitDetachModels</RootNamespace>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <Optimize>true</Optimize>
+    <RevitVersion Condition="'$(RevitVersion)' == ''">2024</RevitVersion>
+    <RevitApiDir Condition="'$(RevitApiDir)' == ''">D:\Programs\Revit $(RevitVersion)</RevitApiDir>
+    <OutputPath>dist\$(RevitVersion)\</OutputPath>
+    <IntermediateOutputPath>obj\$(RevitVersion)\$(Configuration)\</IntermediateOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System;System.Core;System.Net.Http;System.Runtime.Serialization;System.Windows.Forms;System.Xml;System.Xaml;WindowsBase;PresentationCore;PresentationFramework" />
+    <Reference Include="RevitAPI">
+      <HintPath>$(RevitApiDir)\RevitAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="RevitAPIUI">
+      <HintPath>$(RevitApiDir)\RevitAPIUI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Compile Include="src\*.cs" />
+    <Compile Include="..\RevitBatchLocalOpen\src\ModelSources.cs" Link="Shared\ModelSources.cs" />
+    <Page Include="src\*.xaml" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="GenerateAddinManifest" AfterTargets="Build">
+    <Copy SourceFiles="RevitDetachModels.addin" DestinationFolder="$(TargetDir)" />
+    <XmlPoke XmlInputPath="$(TargetDir)RevitDetachModels.addin"
+             Query="/RevitAddIns/AddIn/Assembly" Value="$(TargetPath)" />
+  </Target>
+</Project>

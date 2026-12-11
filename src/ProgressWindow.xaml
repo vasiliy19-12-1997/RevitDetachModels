@@ -1,0 +1,18 @@
+<Window x:Class="RevitDetachModels.ProgressWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Отсоединение моделей RVT" Width="820" Height="465"
+        MinWidth="530" MinHeight="280" WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False" UseLayoutRounding="True" FontSize="13">
+  <DockPanel Margin="16">
+    <StackPanel DockPanel.Dock="Top">
+      <TextBlock x:Name="Summary" FontWeight="SemiBold" TextWrapping="Wrap" />
+      <TextBlock x:Name="CurrentPath" TextTrimming="CharacterEllipsis" Margin="0,6,0,6" />
+      <ProgressBar x:Name="Progress" Height="8" Margin="0,0,0,12" />
+    </StackPanel>
+    <Button x:Name="ActionButton" DockPanel.Dock="Bottom" HorizontalAlignment="Right"
+            Margin="0,10,0,0" Padding="12,4" Click="Action_Click">Остановить после текущей</Button>
+    <TextBox x:Name="Report" IsReadOnly="True" TextWrapping="Wrap"
+             VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Отчёт обработки" />
+  </DockPanel>
+</Window>
